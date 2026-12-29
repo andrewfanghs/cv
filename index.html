@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Daily bulletin</title>
-<meta name="claude:search" content="A daily news bulletin page on Singapore healthcare, AI at work, leadership, domains and investing. Shows one lead story with its key figures on a yellow band, then short story summaries, a full written article for each with links to the original reporting, and past issues that open below. Like a one-page morning newspaper or news digest.">
+<meta name="claude:search" content="A daily news bulletin page on Singapore healthcare, AI at work, leadership, domains and investing. Shows one lead story with its key figures on a yellow band, then short story summaries, a full written article for each with links to the original reporting, and an archive that opens any past issue by date. Like a one-page morning newspaper or news digest.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
 <style>
@@ -9,11 +9,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Serif 4",Georgia,serif;overflow-x:clip}
-h1,h2,h3,b,.fig,.topic,.date,summary,.src{font-family:Archivo,Arial,sans-serif}
+h1,h2,h3,b,.fig,.topic,.date,.src{font-family:Archivo,Arial,sans-serif}
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
 header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;padding-block:18px}
 h1{margin:0;font-size:24px;font-weight:900;font-stretch:115%}
-.date{font-size:15px;font-weight:600}
+.date{font-size:15px;font-weight:600;margin-right:auto}nav{display:flex;gap:20px}nav a{font:700 15px/44px Archivo,Arial,sans-serif}[hidden]{display:none!important}
 .lead{background:var(--y);color:#111;padding-block:clamp(28px,5vw,64px)}
 .lead .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 56px;align-items:end}
 .lead h2{margin:8px 0 16px;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:900;font-stretch:105%;text-wrap:balance}
@@ -30,23 +30,26 @@ article{border-top:3px solid var(--rule);padding:16px 0 30px}
 .cap{font-size:15px;color:var(--soft);margin:0}
 h3{font-size:22px;line-height:1.2;font-weight:800;margin:14px 0 8px;text-wrap:balance}
 article p{margin:0 0 10px}
-a{color:var(--link);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .src{font-size:15px;font-weight:700;display:inline-block;padding-block:10px}
 #full{padding-block:8px 24px}#full>h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 20px}
 .art{border-top:3px solid var(--rule);padding:20px 0 36px;scroll-margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 48px}
 .art header h3{font-size:clamp(26px,3vw,34px);line-height:1.1;font-weight:900;margin:6px 0 10px}
 .art .t{grid-column:span 1;max-width:66ch}@media(min-width:900px){.art{grid-template-columns:1fr 2fr}}
 .t p{margin:0 0 14px}.t h4{font:800 19px/1.3 Archivo,Arial,sans-serif;margin:22px 0 6px}
-details .art{grid-template-columns:1fr}
-#past{padding-bottom:48px}#past h2{font-size:26px;font-weight:900;margin:0 0 8px}
-summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:10px;border-top:1px solid var(--rule)}
+#archive{padding-block:8px 48px;scroll-margin-top:8px}#archive h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 4px}
+#archive h3{margin:28px 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:2px 24px;padding:14px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.row b{font-size:15px}.row u{font-weight:600;color:var(--link);text-underline-offset:3px}.row small{grid-column:2;font-size:15px;color:var(--soft)}
+.row[aria-current] b::after{content:"Showing now";display:block;color:var(--soft);font-weight:500}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.row small{grid-column:1}}
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px;padding-block:18px 32px}
 </style></head><body id="top">
-<header><div class="in"><h1>Daily bulletin</h1><span class="date" id="date"></span></div></header>
+<header><div class="in"><h1>Daily bulletin</h1><span class="date" id="date"></span><nav><a id="latest" href="#top" hidden>Latest issue</a><a href="#archive">Archive</a></nav></div></header>
 <main><section class="lead"><div class="in" id="lead"></div></section>
 <div class="in grid" id="stories"></div>
 <section class="in" id="full"><h2>Full articles</h2><div id="arts"></div></section>
-<section class="in" id="past" hidden><h2>Past issues</h2><div id="old"></div></section></main>
+<section class="in" id="archive"><h2>Archive</h2><p class="cap">Every issue so far, newest first.</p><div id="list"></div></section></main>
 <footer><div class="in">These articles were written with AI (Claude) from the reporting linked beside each one, and are not the publications' own text. Sections marked Comment are opinion. General information only, not medical, legal or investment advice.</div></footer>
 <script type="application/json" id="data">
 {"issues":[
@@ -60,13 +63,22 @@ const day=d=>{const[y,m,n]=d.split('-').map(Number);return new Date(y,m-1,n).toL
 const a=(n,u)=>`<a class="src" href="${url(u)}" target="_blank" rel="noopener">${e(n)}</a>`;
 const body=b=>(b||[]).map(x=>x.startsWith('## ')?`<h4>${e(x.slice(3))}</h4>`:`<p>${e(x)}</p>`).join('');
 const go=(o,i)=>o.body?`<a class="src" href="#${i}">Read the full article</a>`:'';
-const art=(o,i)=>o.body?`<section class="art" id="${i}"><header><div class="topic">${e(o.topic)}</div><h3>${e(o.title)}</h3><p class="cap">Based on reporting by</p>${(o.links||[{name:o.src,url:o.url},...(o.more||[])]).map(k=>a(k.name,k.url)).join('<br>')}</header><div class="t">${body(o.body)}<a class="src" href="#top">Back to top</a></div></section>`:'';
+const art=(o,i)=>o.body?`<section class="art" id="${i}"><header><div class="topic">${e(o.topic)}</div><h3>${e(o.title)}</h3><p class="cap">Based on reporting by</p>${(o.links||[{name:o.src,url:o.url},...(o.more||[])]).map(k=>a(k.name,k.url)).join('<br>')}</header><div class="t">${body(o.body)}<a class="src" href="#a${e(shown.date)}">Back to top</a></div></section>`:'';
 const arts=(o,d)=>art(o.lead,d+'-lead')+o.stories.map((s,n)=>art(s,d+'-'+(n+1))).join('');
 const lead=(l,i)=>`<div><div class="topic">${e(l.topic)}</div><h2>${e(l.title)}</h2><p>${e(l.text)}</p>${l.why?`<p><b>Why it matters:</b> ${e(l.why)}</p>`:''}${go(l,i)}${l.body?'':l.links.map(k=>a(k.name,k.url)).join(' &nbsp; ')}</div>
 <div>${(l.bars||[]).map(b=>`<div class="bar"><b>${e(b.n)}</b><span>${e(b.label)}</span><i ${b.pct==null?'class="none"':`style="width:${+b.pct}%"`}></i></div>`).join('')}</div>`;
 const story=(s,i)=>`<article><div class="topic">${e(s.topic)}</div>${s.fig?`<div class="fig">${e(s.fig)}</div><p class="cap">${e(s.cap)}</p>`:''}<h3>${e(s.title)}</h3><p>${e(s.text)}</p>${go(s,i)}${s.body?'<br>':''}${a(s.src,s.url)}</article>`;
-const [now,...old]=JSON.parse($('data').textContent).issues;
-$('date').textContent=day(now.date);$('lead').innerHTML=lead(now.lead,'today-lead');$('stories').innerHTML=now.stories.map((s,n)=>story(s,'today-'+(n+1))).join('');
-$('arts').innerHTML=arts(now,'today');$('full').hidden=!$('arts').innerHTML;
-if(old.length){$('past').hidden=false;$('old').innerHTML=old.map(o=>`<details><summary>${day(o.date)}: ${e(o.lead.title)}</summary>${o.lead.body?arts(o,'d'+o.date):`<p>${e(o.lead.text)}</p>`+o.stories.map(s=>story(s,'')).join('')}</details>`).join('')}
+const all=JSON.parse($('data').textContent).issues,isDay=/^a(\d{4}-\d\d-\d\d)/;
+const part=(s,o)=>{const[y,m,n]=s.split('-').map(Number);return new Date(y,m-1,n).toLocaleDateString('en-SG',o)};
+let shown;
+const show=o=>{if(shown===o)return;shown=o;const k='a'+o.date;
+$('date').textContent=day(o.date);$('latest').hidden=o===all[0];
+$('lead').innerHTML=lead(o.lead,k+'-lead');$('stories').innerHTML=o.stories.map((s,n)=>story(s,k+'-'+(n+1))).join('');
+$('arts').innerHTML=arts(o,k);$('full').hidden=!$('arts').innerHTML;
+let mon='';$('list').innerHTML=all.map(x=>{const h=part(x.date,{month:'long',year:'numeric'}),t=h===mon?'':`<h3>${h}</h3>`;mon=h;
+return t+`<a class="row" href="#a${e(x.date)}" ${x===o?'aria-current="true"':''}><b>${part(x.date,{weekday:'short',day:'numeric',month:'short'})}</b><u>${e(x.lead.title)}</u><small>${[...new Set(x.stories.map(s=>s.topic))].map(e).join(', ')}</small></a>`}).join('')};
+const route=()=>{const h=location.hash.slice(1),m=h.match(isDay),o=m&&all.find(x=>x.date===m[1]);
+if(o)show(o);else if(h!=='archive'||!shown)show(all[0]);
+if(o||h==='archive'||h==='top')($(h)||document.body).scrollIntoView()};
+addEventListener('hashchange',route);route();
 }</script></body></html>
