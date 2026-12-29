@@ -21,13 +21,13 @@ nav{display:flex;gap:20px}nav a{font-weight:700;font-size:16px;line-height:44px;
 .lead .in{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 48px;align-items:center;padding-top:clamp(12px,2vw,28px)}
 @media(min-width:760px){.lead .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lead .pic svg{border-radius:18px}
-.lead h2{margin:8px 0 16px;font-size:clamp(34px,5vw,58px);line-height:1.02;font-weight:900;font-stretch:108%;letter-spacing:-.01em;text-wrap:balance}
+.lead h2{margin:8px 0 16px;font-size:clamp(38px,6vw,72px);line-height:1;font-weight:900;font-stretch:108%;letter-spacing:-.01em;text-wrap:balance}
 .lead p{margin:0 0 12px;max-width:60ch}
 .lead .src{background:#111;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;margin-top:6px}
 .topic{font-size:15px;font-weight:700}
 .bars{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 32px;border-top:3px solid #111;padding-top:18px}
-.bar b{display:block;font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.05}.bar span{display:block;font-size:16px}
-.bar i{display:block;height:14px;background:#111;margin-top:8px;min-width:5px}.bar i.none{background:none;border:2px dashed #111;width:100%}
+.bar b{display:block;font-size:20px;font-weight:800;line-height:1.2}.bar span{display:block;font-size:16px}
+.bar i{display:block;height:10px;background:#111;margin-top:8px;min-width:5px}.bar i.none{background:none;border:2px dashed #111;width:100%}
 #quote{background:var(--blue);color:#fff;margin:0;padding-block:clamp(32px,5vw,64px)}
 #quote .in{display:grid;grid-template-columns:auto 1fr;gap:8px clamp(16px,3vw,40px)}
 #quote .in::before{content:"“";font:900 clamp(90px,13vw,170px)/.8 Archivo,Arial,sans-serif;color:var(--y);height:.5em;grid-row:span 2}
@@ -38,9 +38,11 @@ nav{display:flex;gap:20px}nav a{font-weight:700;font-size:16px;line-height:44px;
 @media(min-width:640px){.card{grid-column:span 3}}@media(min-width:640px) and (max-width:959px){.card:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){.card:nth-child(n+3){grid-column:span 2}.card:nth-child(3n+4):last-child,.card:nth-child(3n+3):nth-last-child(2){grid-column:span 3}.card:nth-child(3n+3):last-child{grid-column:1/-1}}
 .card .pic{border-radius:16px;overflow:hidden;margin-bottom:14px}
-.fig{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.02;letter-spacing:-.01em;margin:4px 0 2px}
+.card .fact{font-size:15px;line-height:1.45;color:var(--soft);margin:2px 0 6px}.fact b{color:var(--ink);font-weight:700}
 .cap{font-size:15px;color:var(--soft);margin:0}
 h3{font-size:23px;line-height:1.18;font-weight:800;margin:12px 0 8px;text-wrap:balance}
+.card h3{font-size:clamp(27px,2.6vw,33px);line-height:1.08;font-weight:900;font-stretch:104%;letter-spacing:-.01em;margin:4px 0 10px}
+@media(min-width:960px){.card:nth-child(-n+2) h3{font-size:clamp(34px,3.4vw,44px);line-height:1.04}}
 .card p{margin:0 0 8px}.card .cap{margin:0}
 @media(min-width:640px) and (max-width:959px){.card:last-child:nth-child(odd){display:grid;grid-template:repeat(6,auto) 1fr/1fr 1fr;column-gap:28px}.card:last-child:nth-child(odd) .pic{grid-row:1/span 7;align-self:start}}
 @media(min-width:960px){.card:nth-child(3n+3):last-child{display:grid;grid-template:repeat(6,auto) 1fr/1fr 1fr;column-gap:28px}.card:nth-child(3n+3):last-child .pic{grid-row:1/span 7;align-self:start}}
@@ -94,17 +96,18 @@ domain:['o',()=>c(150,104,72,'w')+`<g fill="none" stroke="#111" stroke-width="6"
 chat:['r',()=>f('M40 40h150a16 16 0 0 1 16 16v60a16 16 0 0 1-16 16H92l-30 30v-30H40a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z','w')+c(76,86,11,'k')+c(114,86,11,'k')+c(152,86,11,'k')+c(296,104,72,'y')+c(296,104,58,'w')+l('M296 104V66M296 104l26 18','k',9)+c(296,104,7,'r')],
 people:['y',()=>c(110,72,30,'k')+f('M50 200c0-60 24-86 60-86s60 26 60 86z','b')+c(290,72,30,'k')+f('M230 200c0-60 24-86 60-86s60 26 60 86z','r')+f('M150 26h96a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12h-30l-16 18-6-18h-44a12 12 0 0 1-12-12V38a12 12 0 0 1 12-12z','w')+l('M160 46h76M160 62h48','k',6)],
 ai:['k',()=>q(96,34,208,122,'s',10)+q(108,46,184,98,'b',4)+f('M70 166h260l22 20H48z','w')+f('M200 56l10 28 28 11-28 11-10 28-10-28-28-11 28-11z','y')+f('M256 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z','w')+c(140,122,6,'p')],
+world:['b',()=>c(200,104,78,'s')+f('M150 58q26-20 48-16l6 18-22 14 4 18-26 16-22-14q-4-20 12-36z','t')+f('M214 92l38-14 22 18q2 30-14 50l-20 8-12-26-18-10z','t')+f('M158 128l22 6 6 22-10 16q-22-12-30-34z','t')+l('M60 160Q200 10 340 160','y',6,'stroke-dasharray="4 16"')+f('M340 168l-20-8 16-20z','y')+c(60,160,12,'r')+l('M84 40v44','w',6)+f('M84 38h40l-10 13 10 13H84z','r')+l('M318 30v44','w',6)+f('M318 28h40l-10 13 10 13h-40z','y')],
 chart:['t',()=>rng(6,i=>q(40+i*56,170-[36,58,46,84,104,136][i],38,40+[36,58,46,84,104,136][i],i==5?'y':'w',4))+l('M46 116L112 92l56 16 58-46 56-14 62-36','k',9)+f('M330 0l34 4-18 28z','k')],
 shield:['k',()=>f('M200 16l78 26v54c0 46-32 74-78 92-46-18-78-46-78-92V42z','y')+f('M200 16l78 26v54c0 46-32 74-78 92z','o')+l('M164 100l26 26 48-54','k',15)+rng(5,i=>q(14+i*20,44+i*27,38,10,'r',5)+q(300+i*12,40+i*28,46,10,'s',5))],
 chip:['b',()=>rng(5,i=>q(140+i*27,14,12,30,'y')+q(140+i*27,156,12,30,'y')+q(104,42+i*26,30,12,'y')+q(266,42+i*26,30,12,'y'))+q(130,36,140,128,'k',10)+q(158,62,84,76,'r',6)+q(178,80,44,40,'w',4)+l('M20 48h84M20 126h84M296 74h84M296 152h84','s',6)],
 coin:['o',()=>c(140,112,74,'#111')+c(132,104,74,'y')+c(132,104,56,'none','stroke="#111" stroke-width="6"')+f('M132 62l28 44-28 16-28-16z','k')+f('M104 114l28 17 28-17-28 36z','k')+rng(4,i=>`<ellipse cx="${300}" cy="${166-i*24}" rx="58" ry="17" fill="${i%2?'#ffd60a':'#fff'}" stroke="#111" stroke-width="5"/>`)],
 runner:['s',()=>f('M0 150Q100 110 200 146T400 130V200H0z','o')+c(330,50,32,'y')+c(206,46,18,'k')+l('M202 72l-14 42M196 80l34 18 22-16M194 82l-34 10-10 26','k',14)+l('M188 114l34 22-8 38M186 114l-20 34-38 4','r',15)+c(90,142,12,'w')+c(64,152,8,'w')+c(44,142,6,'w')],
 random:['p',()=>q(92,44,112,112,'w',20,'transform="rotate(-12 148 100)"')+c(122,82,11,'k')+c(150,102,11,'k')+c(178,122,11,'k')+q(226,66,96,96,'b',18,'transform="rotate(14 274 114)"')+c(258,94,9,'w')+c(292,102,9,'w')+c(252,128,9,'w')+c(286,136,9,'w')+f('M40 30l8 20 20 8-20 8-8 20-8-20-20-8 20-8z','y')+c(356,40,14,'r')]};
-const K=[[/random/i,/olymp|marathon|sport|race|run/i,'runner'],[/random/i,/./,'random'],[/crypto|bitcoin|ethereum/i,/./,'coin'],[/./,/data breach|breaches/i,'breach'],[/cyber|security|privacy/i,/./,'shield'],[/domain/i,/./,'domain'],[/chip|semiconductor/i,/./,'chip'],[/medicine|drug|pharma/i,/./,'pill'],[/air|ventilation/i,/./,'air'],[/wellbeing|focus|time/i,/./,'chat'],[/leader|culture|team|people|hiring/i,/./,'people'],[/invest|market|money|econom/i,/./,'chart'],[/\bAI\b|tech|software/i,/./,'ai'],[/health|clinic|hospital|care/i,/./,'health']];
+const K=[[/random/i,/olymp|marathon|sport|race|run/i,'runner'],[/random/i,/./,'random'],[/geopolit|world|diplom/i,/./,'world'],[/crypto|bitcoin|ethereum/i,/./,'coin'],[/./,/data breach|breaches/i,'breach'],[/cyber|security|privacy/i,/./,'shield'],[/domain/i,/./,'domain'],[/chip|semiconductor/i,/./,'chip'],[/medicine|drug|pharma/i,/./,'pill'],[/air|ventilation/i,/./,'air'],[/wellbeing|focus|time/i,/./,'chat'],[/leader|culture|team|people|hiring/i,/./,'people'],[/invest|market|money|econom|financ/i,/./,'chart'],[/\bAI\b|tech|software/i,/./,'ai'],[/health|clinic|hospital|care/i,/./,'health']];
 const pic=o=>{const n=ART[o.art]?o.art:(K.find(k=>k[0].test(o.topic)&&k[1].test(o.topic+' '+o.title))||[,,'random'])[2],[g,d]=ART[n];return`<div class="pic" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">${q(0,0,400,200,g)}${d()}</svg></div>`};
 const lead=(l,i)=>`<div><div class="topic">${e(l.topic)}</div><h2>${e(l.title)}</h2><p>${e(l.text)}</p>${l.why?`<p><b>Why it matters:</b> ${e(l.why)}</p>`:''}${go(l,i)}</div>${pic(l)}
 ${(l.bars||[]).length?`<div class="bars">${l.bars.map(b=>`<div class="bar"><b>${e(b.n)}</b><span>${e(b.label)}</span><i ${b.pct==null?'class="none"':`style="width:${+b.pct}%"`}></i></div>`).join('')}</div>`:''}`;
-const story=(s,i)=>`<article class="card">${pic(s)}<div class="topic">${e(s.topic)}</div>${s.fig?`<div class="fig">${e(s.fig)}</div><p class="cap">${e(s.cap)}</p>`:''}<h3>${e(s.title)}</h3><p>${e(s.text)}</p><div class="links">${go(s,i)}${a(s.src,s.url)}</div></article>`;
+const story=(s,i)=>`<article class="card">${pic(s)}<div class="topic">${e(s.topic)}</div><h3>${e(s.title)}</h3><p>${e(s.text)}</p>${s.fig?`<p class="fact"><b>${e(s.fig)}</b> ${e(s.cap)}</p>`:''}<div class="links">${go(s,i)}${a(s.src,s.url)}</div></article>`;
 const all=JSON.parse($('data').textContent).issues,isDay=/^a(\d{4}-\d\d-\d\d)/;
 const part=(s,o)=>{const[y,m,n]=s.split('-').map(Number);return new Date(y,m-1,n).toLocaleDateString('en-SG',o)};
 let shown;
