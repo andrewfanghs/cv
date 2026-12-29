@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desaru Coast Family Trip</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'Inter', sans-serif;
+background: linear-gradient(135deg, #0e6ba8 0%, #1a8ac8 50%, #0d7fb8 100%);
+min-height: 100vh;
+color: #1a1a2e;
+}
+
+#lock-screen {
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+padding: 20px;
+}
+.lock-card {
+background: white;
+border-radius: 24px;
+padding: 48px 40px 40px;
+text-align: center;
+width: 100%;
+max-width: 380px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.lock-card .emojis { font-size: 52px; line-height: 1; margin-bottom: 16px; }
+.lock-card h1 {
+font-family: 'Dancing Script', cursive;
+font-size: 36px;
+color: #0e6ba8;
+margin-bottom: 4px;
+}
+.lock-card p {
+color: #777;
+font-size: 14px;
+margin-bottom: 28px;
+}
+.lock-card input {
+width: 100%;
+padding: 14px 18px;
+border: none;
+background: #eef7fb;
+border-radius: 12px;
+font-size: 20px;
+text-align: center;
+letter-spacing: 6px;
+outline: none;
+margin-bottom: 14px;
+color: #333;
+}
+.lock-card input::placeholder { letter-spacing: 8px; color: #aaa; font-size: 16px; }
+.lock-card button {
+width: 100%;
+padding: 15px;
+background: #0e6ba8;
+color: white;
+border: none;
+border-radius: 12px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: background 0.2s;
+}
+.lock-card button:hover { background: #0a5486; }
+.lock-error { color: #e55; font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+#app { display: none; }
+
+.app-header {
+background: rgba(255,255,255,0.12);
+backdrop-filter: blur(10px);
+color: white;
+padding: 20px 24px 0;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+.app-header-top {
+display: flex;
+align-items: center;
+gap: 14px;
+margin-bottom: 16px;
+}
+.header-emoji { font-size: 32px; }
+.header-text h2 {
+font-family: 'Dancing Script', cursive;
+font-size: 26px;
+line-height: 1.1;
+}
+.header-text p { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+
+.tabs {
+display: flex;
+gap: 4px;
+overflow-x: auto;
+scrollbar-width: none;
+padding-bottom: 1px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+padding: 9px 16px;
+border-radius: 10px 10px 0 0;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+white-space: nowrap;
+color: rgba(255,255,255,0.75);
+background: rgba(255,255,255,0.1);
+border: none;
+transition: all 0.2s;
+}
+.tab.active { background: white; color: #0e6ba8; }
+.tab:hover:not(.active) { background: rgba(255,255,255,0.2); color: white; }
+
+.content {
+max-width: 780px;
+margin: 0 auto;
+padding: 24px 16px 60px;
+}
+.section { display: none; }
+.section.active { display: block; }
+
+.card {
+background: white;
+border-radius: 16px;
+overflow: hidden;
+margin-bottom: 16px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.card-header {
+padding: 14px 18px;
+font-weight: 700;
+font-size: 15px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.card-body { padding: 16px 18px; }
+
+.flight {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+padding: 18px;
+margin-bottom: 14px;
+}
+.flight-label {
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: #0e6ba8;
+margin-bottom: 10px;
+}
+.flight-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.flight-endpoint { text-align: center; }
+.flight-time { font-size: 24px; font-weight: 700; }
+.flight-airport { font-size: 12px; color: #666; margin-top: 2px; }
+.flight-line {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 3px;
+}
+.flight-num { font-size: 12px; font-weight: 600; color: #444; }
+.flight-bar {
+width: 100%;
+display: flex;
+align-items: center;
+gap: 4px;
+}
+.flight-bar-line { flex: 1; height: 2px; background: #ddd; }
+.flight-plane { font-size: 16px; }
+.flight-date { font-size: 11px; color: #888; }
+.flight-tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.tag {
+padding: 3px 9px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 600;
+}
+.tag-blue { background: #e6f2fb; color: #0e6ba8; }
+.tag-green { background: #e8f7ee; color: #2a7a4f; }
+.tag-orange { background: #fff3e0; color: #c05000; }
+.tag-gray { background: #f0f0f0; color: #555; }
+
+.hotel-card {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+overflow: hidden;
+margin-bottom: 14px;
+}
+.hotel-banner {
+padding: 14px 18px;
+color: white;
+font-weight: 700;
+font-size: 14px;
+}
+.hotel-body { padding: 16px 18px; }
+.hotel-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.hotel-meta { font-size: 13px; color: #555; margin-bottom: 10px; line-height: 1.5; }
+.hotel-detail {
+display: flex;
+gap: 8px;
+align-items: flex-start;
+margin-bottom: 6px;
+font-size: 13px;
+}
+.hotel-detail .icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.hotel-detail .text { color: #444; line-height: 1.4; }
+
+.day-card {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+overflow: hidden;
+margin-bottom: 14px;
+}
+.day-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 14px 18px;
+cursor: pointer;
+user-select: none;
+transition: background 0.15s;
+}
+.day-header:hover { filter: brightness(0.95); }
+.day-header-left { display: flex; align-items: center; gap: 12px; }
+.day-num {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+background: rgba(255,255,255,0.3);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+font-size: 13px;
+color: white;
+flex-shrink: 0;
+}
+.day-title { font-weight: 700; font-size: 15px; color: white; }
+.day-sub { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 1px; }
+.day-chevron { font-size: 16px; color: rgba(255,255,255,0.8); transition: transform 0.2s; }
+.day-card.open .day-chevron { transform: rotate(180deg); }
+
+.day-body { display: none; padding: 0 18px 18px; }
+.day-card.open .day-body { display: block; }
+
+.activity {
+padding: 10px 0;
+border-bottom: 1px solid #f0f0f0;
+display: flex;
+gap: 12px;
+align-items: flex-start;
+}
+.activity:last-child { border-bottom: none; }
+.ampm-label {
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: #999;
+margin: 14px 0 2px;
+padding-top: 12px;
+border-top: 1px dashed #e5e5e5;
+}
+.ampm-label:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.activity-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.activity-name { font-weight: 600; font-size: 14px; }
+.activity-note { font-size: 12px; color: #666; margin-top: 3px; line-height: 1.5; }
+.transport { font-size: 11px; color: #0e6ba8; font-weight: 500; margin-top: 4px; }
+.maps-link {
+display: inline-block;
+margin-top: 6px;
+font-size: 11px;
+font-weight: 600;
+color: #0e6ba8;
+text-decoration: none;
+border-bottom: 1px dotted #0e6ba8;
+}
+.maps-link:hover { color: #0a5486; }
+
+.consider-section {
+margin-top: 14px;
+background: #fffbf0;
+border-radius: 10px;
+padding: 12px 14px;
+border-left: 3px solid #f4b942;
+}
+.consider-title {
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: #c07800;
+margin-bottom: 10px;
+}
+.consider-item {
+display: flex;
+gap: 8px;
+margin-bottom: 8px;
+font-size: 13px;
+}
+.consider-item:last-child { margin-bottom: 0; }
+.consider-item .ci-name { font-weight: 600; color: #333; }
+.consider-item .ci-desc { color: #666; font-size: 12px; margin-top: 2px; line-height: 1.4; }
+
+.map-wrap {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+overflow: hidden;
+margin-bottom: 16px;
+}
+.map-title {
+padding: 14px 18px;
+font-weight: 700;
+font-size: 15px;
+background: #f8f9fa;
+border-bottom: 1px solid #eee;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.map-legend {
+padding: 14px 18px;
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+.legend-item {
+display: flex;
+align-items: center;
+gap: 5px;
+font-size: 12px;
+color: #444;
+}
+.legend-dot {
+width: 10px;
+height: 10px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+
+.notes-card {
+background: white;
+border-radius: 16px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+padding: 20px;
+}
+.notes-card h3 { font-size: 15px; margin-bottom: 12px; color: #333; }
+.notes-card textarea {
+width: 100%;
+min-height: 200px;
+border: 1.5px solid #e0e0e0;
+border-radius: 10px;
+padding: 12px;
+font-family: 'Inter', sans-serif;
+font-size: 13px;
+resize: vertical;
+outline: none;
+color: #333;
+transition: border-color 0.2s;
+}
+.notes-card textarea:focus { border-color: #0e6ba8; }
+.notes-card button {
+margin-top: 10px;
+padding: 10px 20px;
+background: #0e6ba8;
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+}
+.notes-hint {
+margin-top: 8px;
+font-size: 11px;
+color: #999;
+line-height: 1.5;
+}
+
+.section-head {
+color: white;
+font-size: 13px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 1px;
+opacity: 0.8;
+margin-bottom: 14px;
+margin-top: 8px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.section-head::after {
+content: '';
+flex: 1;
+height: 1px;
+background: rgba(255,255,255,0.3);
+}
+
+.info-pill {
+background: rgba(255,255,255,0.15);
+border-radius: 10px;
+padding: 12px 16px;
+color: white;
+font-size: 13px;
+margin-bottom: 14px;
+line-height: 1.6;
+}
+.info-pill strong { font-weight: 700; }
+
+.c-teal { background: linear-gradient(135deg, #1a8a7a, #22b39e); }
+.c-coral { background: linear-gradient(135deg, #c0503a, #e06a50); }
+.c-purple { background: linear-gradient(135deg, #6a4c9c, #8e6dc8); }
+.c-gold { background: linear-gradient(135deg, #c07800, #e8a020); }
+.c-blue { background: linear-gradient(135deg, #0e6ba8, #1a8ac8); }
+.c-green { background: linear-gradient(135deg, #2a7a4f, #3aaa6e); }
+.c-rose { background: linear-gradient(135deg, #a04060, #d06080); }
+
+svg text { pointer-events: none; }.day-tile:active { filter: brightness(0.96); }
+
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(10,20,25,0.55);
+z-index: 200;
+align-items: flex-start;
+justify-content: center;
+padding: 40px 16px;
+overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+background: var(--paper, #fdf8f0);
+border-radius: 16px;
+max-width: 560px;
+width: 100%;
+padding: 18px;
+position: relative;
+box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.modal-close {
+position: absolute;
+top: 10px;
+right: 12px;
+background: rgba(0,0,0,0.08);
+border: none;
+border-radius: 50%;
+width: 30px;
+height: 30px;
+font-size: 16px;
+cursor: pointer;
+color: #555;
+line-height: 1;
+}
+.modal-box .day-card { margin-bottom: 0; box-shadow: none; }
+.modal-box .day-header { cursor: default; }
+.modal-box .day-chevron { display: none; }
+</style>
+</head>
+<body>
+
+<div id="lock-screen">
+<div class="lock-card">
+<div class="emojis">🌊🚐🌴</div>
+<h1>Desaru Coast Trip</h1>
+<p>Desaru, Johor · Sep 2026</p>
+<input type="password" id="pw-input" placeholder="· · · · · ·" maxlength="20"
+onkeydown="if(event.key==='Enter')unlock()">
+<button onclick="unlock()">Let's go! 🏖️</button>
+<div class="lock-error" id="pw-error"></div>
+</div>
+</div>
+
+<div id="app">
+<div class="app-header">
+<div class="app-header-top">
+<div class="header-emoji">🌊</div>
+<div class="header-text">
+<h2>Desaru Coast Trip</h2>
+<p>Andrew, Cheryl, Ethan, Elroy, Mama, Mummy &amp; Yiyi · 10–13 Sep 2026 🐚</p>
+</div>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="showTab('overview',this)">🗓 Overview</button>
+<button class="tab" onclick="showTab('map',this)">🗺 Map</button>
+<button class="tab" onclick="showTab('notes',this)">📝 Notes</button>
+</div>
+</div>
+
+<div class="content">
+
+<div id="sec-overview" class="section active">
+
+<div class="section-head">📅 All Days</div>
+<p style="font-size:12px;color:rgba(255,255,255,0.75);margin:-8px 0 12px;">Tap a day to see its full itinerary</p>
+
+<div class="card">
+<div class="card-body" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+<div class="day-tile" onclick="openDayModal(1)" style="padding:10px;background:#f0f7ff;border-radius:10px;cursor:pointer;">
+<div style="font-size:11px;color:#0e6ba8;font-weight:700;text-transform:uppercase;margin-bottom:4px;">D1 · Thu 10 Sep</div>
+<div style="font-size:13px;font-weight:600;">🎢 Arrive & Waterpark</div>
+<div style="font-size:12px;color:#666;margin-top:2px;">Pick-up 10:30am · Waterpark · Dinner · Live band</div>
+</div>
+<div class="day-tile" onclick="openDayModal(2)" style="padding:10px;background:#fff8f0;border-radius:10px;cursor:pointer;">
+<div style="font-size:11px;color:#c07800;font-weight:700;text-transform:uppercase;margin-bottom:4px;">D2 · Fri 11 Sep</div>
+<div style="font-size:13px;font-weight:600;">🍉 Mangroves &amp; Fruit Farm</div>
+<div style="font-size:12px;color:#666;margin-top:2px;">Mangrove tour · Woodfire lunch · Fruit Farm · Hard Rock dinner</div>
+</div>
+<div class="day-tile" onclick="openDayModal(3)" style="padding:10px;background:#f0fff7;border-radius:10px;cursor:pointer;">
+<div style="font-size:11px;color:#2a7a4f;font-weight:700;text-transform:uppercase;margin-bottom:4px;">D3 · Sat 12 Sep</div>
+<div style="font-size:13px;font-weight:600;">🐾 Zoo &amp; Tidepools</div>
+<div style="font-size:12px;color:#666;margin-top:2px;">Mini Zoo · Lobster lunch · Tidepool tour · dinner at hotel</div>
+</div>
+<div class="day-tile" onclick="openDayModal(4)" style="padding:10px;background:#fdf0ff;border-radius:10px;cursor:pointer;">
+<div style="font-size:11px;color:#6a4c9c;font-weight:700;text-transform:uppercase;margin-bottom:4px;">D4 · Sun 13 Sep</div>
+<div style="font-size:13px;font-weight:600;">🚐 Head Home</div>
+<div style="font-size:12px;color:#666;margin-top:2px;">Checkout · Van pickup 10:30am</div>
+</div>
+</div>
+</div>
+
+<div class="section-head">🚐 Transport</div>
+
+<div class="flight" style="padding:14px 16px;">
+<div class="flight-label" style="margin-bottom:8px;">Soon Brothers Transport · Hyundai Starex, JTP 2020 · 7 pax</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #f0f0f0;font-size:13px;">
+<div><strong>Thu 10 Sep</strong>, 10:30am — SG → Westin</div>
+<span class="tag tag-blue" style="margin:0;">Ref 455869</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #f0f0f0;font-size:13px;">
+<div><strong>Sun 13 Sep</strong>, 10:30am — Westin → SG</div>
+</div>
+<div class="flight-tags" style="margin-top:10px;">
+<span class="tag tag-green">SGD 200 nett, each way</span>
+<span class="tag tag-gray">Cash or PayNow</span>
+</div>
+<div style="font-size:11px;color:#888;margin-top:8px;">Driver: Mr Khairul, +60 13-831 1230 · exempt from MDAC at manual counters</div>
+</div>
+
+<div class="section-head">🏨 Hotel</div>
+
+<div class="hotel-card">
+<div class="hotel-banner c-teal">🏨 The Westin Desaru Coast Resort · 10–13 Sep · 3 nights</div>
+<div class="hotel-body">
+<div class="hotel-name">The Westin Desaru Coast Resort</div>
+<div class="hotel-meta">Jalan Pantai 3, 81930 Desaru, Johor · ☎ +60-7-8383333</div>
+<div class="hotel-detail">
+<span class="icon">🛏</span>
+<span class="text">1 King, Garden View (2 adults) + 1 King & 1×2 Queen, Garden View (3 adults)</span>
+</div>
+<div class="hotel-detail">
+<span class="icon">🕒</span>
+<span class="text">Check-in after <strong>16:00</strong> on 10 Sep · Check-out before <strong>11:00</strong> on 13 Sep</span>
+</div>
+<div class="hotel-detail">
+<span class="icon">🍳</span>
+<span class="text">Breakfast included, all rooms</span>
+</div>
+<div class="hotel-detail">
+<span class="icon">🍽</span>
+<span class="text">Dinner booked: <strong>Seafood Corner</strong>, table for 7, Thu 6:30pm</span>
+</div>
+<div class="hotel-detail">
+<span class="icon">📋</span>
+<span class="text">Trip.com booking 1578948265809024 (hotel conf. 94599851) — 1 King, 2 adults<br>Booking.com confirmation 5790833091 — 1 King + 1×2 Queen, 3 adults</span>
+</div>
+<div class="hotel-detail">
+<span class="icon">💳</span>
+<span class="text">MYR 200/day deposit required at check-in (cash/card)</span>
+</div>
+<div class="hotel-detail">
+<span class="icon">🍉</span>
+<span class="text">No durian or mangosteen in the hotel</span>
+</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJX-iZB8hL2jER-UTuLXRP1-g" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+
+</div><!-- /overview -->
+
+<div id="sec-desaru" class="section">
+
+<!-- D1 -->
+<div class="day-card" id="day-detail-1" onclick="toggleDay(this)">
+<div class="day-header c-blue">
+<div class="day-header-left">
+<div class="day-num">D1</div>
+<div>
+<div class="day-title">🎢 Arrive & Waterpark</div>
+<div class="day-sub">Thu 10 Sep · The Westin Desaru</div>
+</div>
+</div>
+<div class="day-chevron">▾</div>
+</div>
+<div class="day-body">
+<div class="ampm-label">☀️ Morning</div>
+<div class="activity">
+<div class="activity-icon">🚐</div>
+<div>
+<div class="activity-name">Pick-up & drive down</div>
+<div class="activity-note">Soon Brothers van at 10:30am · via the Second Link and Kota Tinggi. A lunch stop along the way is still being decided — maybe around JB after clearing customs.</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🎒</div>
+<div>
+<div class="activity-name">Drop bags at the Westin</div>
+<div class="activity-note">Arrive early afternoon — hotel can hold bags at the front desk if it's before the 4pm check-in</div>
+</div>
+</div>
+<div class="ampm-label">🌤️ Afternoon &amp; Evening</div>
+<div class="activity">
+<div class="activity-icon">🎢</div>
+<div>
+<div class="activity-name">Adventure Waterpark Desaru Coast</div>
+<div class="activity-note">Straight into the waterpark for the afternoon — 20+ rides across themed zones, one of the region's biggest wave pools, and a water coaster</div>
+<div class="transport">🏖 rent a beachside cabana — a base for bags between slides</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ_6p1GGhL2jERRGGRY1eS4mA" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🏨</div>
+<div>
+<div class="activity-name">Check in</div>
+<div class="activity-note">From 4pm · MYR 200/day deposit at check-in, cash or card</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🍽</div>
+<div>
+<div class="activity-name">Dinner — Seafood Corner</div>
+<div class="activity-note">Table for 7, booked for 6:30pm</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJx4tAMYpN2jERACd4NuBnNkI" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🎸</div>
+<div>
+<div class="activity-name">Live band at Hard Rock Hotel</div>
+<div class="activity-note">Nightly live music at Hard Rock Hotel Desaru Coast, a short drive along the coast — a fun way to close out the first night</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJLVY_T11L2jER718HU4coe18" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="consider-section">
+<div class="consider-title">✨ Also Consider</div>
+<div class="consider-item">
+<span style="font-size:18px">⏱️</span>
+<div>
+<div class="ci-name">Timing after the waterpark</div>
+<div class="ci-desc">Leave enough time to shower and change between the waterpark and the 6:30pm dinner</div>
+</div>
+</div>
+<div class="consider-item">
+<span style="font-size:18px">👵</span>
+<div>
+<div class="ci-name">Grandma's afternoon</div>
+<div class="ci-desc">The waterpark itself is a lot of walking, sun, and stairs — she could stay back and settle into the room, or relax by a quieter pool at the resort, then join everyone fresh for dinner and the live band</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- D2 -->
+<div class="day-card" id="day-detail-2" onclick="toggleDay(this)">
+<div class="day-header c-gold">
+<div class="day-header-left">
+<div class="day-num">D2</div>
+<div>
+<div class="day-title">🍉 Mangroves &amp; Fruit Farm</div>
+<div class="day-sub">Fri 11 Sep · Dinner at Hard Rock (firefly KIV)</div>
+</div>
+</div>
+<div class="day-chevron">▾</div>
+</div>
+<div class="day-body">
+<div class="ampm-label">☀️ Morning</div>
+<div class="activity">
+<div class="activity-icon">🍳</div>
+<div>
+<div class="activity-name">Hotel breakfast</div>
+<div class="activity-note">A slower morning after yesterday's waterpark</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🌿</div>
+<div>
+<div class="activity-name">Desaru Lebam River Mangrove Cruise — booked</div>
+<div class="activity-note">Private boat with JungleWalla Tours (Order #15761) — kingfishers, sea eagles, and sometimes otters along the way. Return transfer included — 10:00am pickup at the hotel lobby</div>
+<div class="transport">📋 6 adults + 2 children · JungleWalla noted Grandma's needs, she can join</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJAQpZiotN2jERoUzrAX-vCrE" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="ampm-label">🌤️ Afternoon &amp; Evening</div>
+<div class="activity">
+<div class="activity-icon">🍽</div>
+<div>
+<div class="activity-name">Lunch — Woodfire</div>
+<div class="activity-note">Back toward the resort area for lunch before heading out to the fruit farm</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ9bfd7jxN2jERTG760xJLvi8" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🍉</div>
+<div>
+<div class="activity-name">Desaru Fruit Farm</div>
+<div class="activity-note">About 15 minutes from the resort — farm tour, herb garden, petting zoo, and a box of fresh-cut fruit to take home. Benches scattered around if anyone needs to rest partway</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ56V0vytM2jER2eIkiC8T99w" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🍽</div>
+<div>
+<div class="activity-name">Dinner — Sessions, Hard Rock Hotel Desaru Coast</div>
+<div class="activity-note">Back toward the coast for dinner at Sessions, with the hotel's live music as a bonus</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJLVY_T11L2jER718HU4coe18" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">✨</div>
+<div>
+<div class="activity-name">Firefly Tour — KIV</div>
+<div class="activity-note">Traditional wooden boat through the mangrove swamps, ~30 minutes, RM20/pax, departing from Restoran Terapung Bujang Firefly around 8pm. Since dinner's moved to Hard Rock, this would need a separate drive back out — still deciding if it's worth it</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJwQ0a6KRO2jER3Jazh49YTdk" target="_blank" rel="noopener">📍 View on Google Maps</a>
+<div class="transport">🦟 bring mosquito repellant if we go · board early for the best seats along the sides</div>
+</div>
+</div>
+<div class="consider-section">
+<div class="consider-title">✨ Also Consider</div>
+<div class="consider-item">
+<span style="font-size:18px">👵</span>
+<div>
+<div class="ci-name">A full day — pace it for Grandma</div>
+<div class="ci-desc">Mangrove boat in the morning and fruit farm in the afternoon is already a full day. If the firefly tour is added back in, that's a third outing and a late night — worth checking how she's holding up before committing to it</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- D3 -->
+<div class="day-card" id="day-detail-3" onclick="toggleDay(this)">
+<div class="day-header c-green">
+<div class="day-header-left">
+<div class="day-num">D3</div>
+<div>
+<div class="day-title">🐾 Zoo &amp; Tidepools</div>
+<div class="day-sub">Sat 12 Sep · Dinner at the hotel</div>
+</div>
+</div>
+<div class="day-chevron">▾</div>
+</div>
+<div class="day-body">
+<div class="ampm-label">☀️ Morning</div>
+<div class="activity">
+<div class="activity-icon">🍳</div>
+<div>
+<div class="activity-name">Hotel breakfast</div>
+<div class="activity-note">Last full day — an easier pace after yesterday's waterpark</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🐾</div>
+<div>
+<div class="activity-name">Desaru Mini Zoo</div>
+<div class="activity-note">Small, kid-friendly petting zoo — an easy morning stop</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJz7-MaJUx2jERq5aP8-BKmzk" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="ampm-label">🌤️ Afternoon &amp; Evening</div>
+<div class="activity">
+<div class="activity-icon">🦞</div>
+<div>
+<div class="activity-name">Lunch — Super Lobster Village</div>
+<div class="activity-note">Fresh lobster and seafood at good prices in Sungai Rengit — well worth the drive</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJzR9AKE4y2jER6k6JpeCZpRU" target="_blank" rel="noopener">📍 View on Google Maps</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🐚</div>
+<div>
+<div class="activity-name">Desaru Beachlife | Tidepool Discovery — booked</div>
+<div class="activity-note">JungleWalla Tours (Order #15762) — 3 adults + 2 children (ages 8 &amp; 6). Tour is at 5:00pm; return transfer included, but be at the hotel lobby 20 minutes before (4:40pm) for this one</div>
+<div class="transport">👥 3 adults + 2 kids booked for this one · tour operator lists it as not suitable for ages 75+, so Grandma sits this one out</div>
+<a class="maps-link" href="https://www.google.com/maps/place/?q=place_id:ChIJAQpZiotN2jERoUzrAX-vCrE" target="_blank" rel="noopener">📍 View on Google Maps (JungleWalla)</a>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🍽</div>
+<div>
+<div class="activity-name">Dinner — in/around the hotel</div>
+<div class="activity-note">Keeping it easy on the last full night — one of the Westin's restaurants or somewhere close by, nothing to book or drive far for</div>
+</div>
+</div>
+<div class="consider-section">
+<div class="consider-title">✨ Also Consider</div>
+<div class="consider-item">
+<span style="font-size:18px">👵</span>
+<div>
+<div class="ci-name">Gentlest day of the trip</div>
+<div class="ci-desc">The mini zoo and lobster lunch are flat and easy — good for Grandma to join. The tidepool tour itself isn't an option for her (the operator excludes ages 75+), so she can rest at the hotel while that subgroup goes, then everyone regroups for dinner</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- D4 -->
+<div class="day-card" id="day-detail-4" onclick="toggleDay(this)">
+<div class="day-header c-purple">
+<div class="day-header-left">
+<div class="day-num">D4</div>
+<div>
+<div class="day-title">🚐 Head Home</div>
+<div class="day-sub">Sun 13 Sep · Van pickup 10:30am</div>
+</div>
+</div>
+<div class="day-chevron">▾</div>
+</div>
+<div class="day-body">
+<div class="ampm-label">☀️ Morning (departure)</div>
+<div class="activity">
+<div class="activity-icon">🍳</div>
+<div>
+<div class="activity-name">Last hotel breakfast</div>
+<div class="activity-note">Checkout before 11:00</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🧳</div>
+<div>
+<div class="activity-name">Checkout & deposit refund</div>
+<div class="activity-note">Collect the MYR 200/day deposit back at the front desk</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🚐</div>
+<div>
+<div class="activity-name">Soon Brothers van pickup</div>
+<div class="activity-note">10:30am from the Westin, ahead of the 11am checkout — back via Kota Tinggi and the Second Link</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- /desaru -->
+
+<div id="sec-map" class="section">
+<div class="map-wrap">
+<div class="map-title">🗺 Desaru — Key Locations</div>
+<svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#dcf0ea;">
+
+<!-- South China Sea runs along the east (right) edge -->
+<ellipse cx="580" cy="240" rx="90" ry="260" fill="#bfe3f0" opacity="0.6"/>
+<text x="565" y="60" font-size="10" fill="#4090b0" font-family="Inter,sans-serif" opacity="0.8" transform="rotate(90,565,60)">South China Sea</text>
+
+<!-- Coastal road, north-south along the coast -->
+<line x1="500" y1="40" x2="470" y2="440" stroke="#7cc8e0" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+
+<!-- Road inland to Bandar Penawar / Fruit Farm & Firefly restaurant -->
+<line x1="470" y1="230" x2="330" y2="220" stroke="#ccc" stroke-width="5" stroke-linecap="round"/>
+<!-- Road down to Pengerang / Super Lobster (south and further west) -->
+<line x1="440" y1="260" x2="260" y2="420" stroke="#ccc" stroke-width="4" stroke-linecap="round"/>
+<!-- Road onward to the Second Link / Singapore (southwest) -->
+<line x1="260" y1="420" x2="50" y2="450" stroke="#ccc" stroke-width="4" stroke-dasharray="6,4"/>
+
+<text x="360" y="205" text-anchor="middle" font-size="9" fill="#999" font-family="Inter,sans-serif">Bandar Penawar</text>
+<text x="400" y="340" font-size="9" fill="#999" font-family="Inter,sans-serif" transform="rotate(60,400,340)">to Pengerang (~35km)</text>
+
+<!-- Westin -->
+<circle cx="450" cy="230" r="18" fill="#e84444" stroke="white" stroke-width="2.5"/>
+<text x="450" y="235" text-anchor="middle" font-size="13" fill="white" font-family="Inter,sans-serif">🏨</text>
+<rect x="405" y="252" width="90" height="16" rx="4" fill="rgba(232,68,68,0.15)"/>
+<text x="450" y="263" text-anchor="middle" font-size="10" fill="#c02020" font-weight="600" font-family="Inter,sans-serif">Westin Desaru</text>
+
+<!-- Tidepool Discovery (at Desaru Beach) -->
+<circle cx="470" cy="150" r="14" fill="#3aacce" stroke="white" stroke-width="2"/>
+<text x="470" y="154" text-anchor="middle" font-size="12" font-family="Inter,sans-serif">🐚</text>
+<text x="470" y="173" text-anchor="middle" font-size="9" fill="#1a7a9a" font-weight="600" font-family="Inter,sans-serif">Tidepools</text>
+<text x="470" y="185" text-anchor="middle" font-size="8" fill="#1a7a9a" font-family="Inter,sans-serif">(Desaru Beach) ~3 min</text>
+
+<!-- Adventure Waterpark (just south along the coast) -->
+<circle cx="460" cy="310" r="16" fill="#e8a020" stroke="white" stroke-width="2.5"/>
+<text x="460" y="315" text-anchor="middle" font-size="13" font-family="Inter,sans-serif">🎢</text>
+<rect x="425" y="332" width="70" height="16" rx="4" fill="rgba(232,160,32,0.15)"/>
+<text x="460" y="343" text-anchor="middle" font-size="9" fill="#a06800" font-weight="600" font-family="Inter,sans-serif">Waterpark</text>
+<text x="460" y="356" text-anchor="middle" font-size="8" fill="#a06800" font-family="Inter,sans-serif">~5 min walk</text>
+
+<!-- Hard Rock Hotel Desaru Coast (adjacent to the Westin) -->
+<circle cx="410" cy="270" r="13" fill="#c0503a" stroke="white" stroke-width="2" opacity="0.9"/>
+<text x="410" y="275" text-anchor="middle" font-size="11" font-family="Inter,sans-serif">🎸</text>
+<text x="410" y="293" text-anchor="middle" font-size="8" fill="#8a2f1a" font-weight="600" font-family="Inter,sans-serif">Hard Rock Hotel</text>
+<text x="410" y="304" text-anchor="middle" font-size="7" fill="#8a2f1a" font-family="Inter,sans-serif">~3 min</text>
+
+<!-- Desaru Mini Zoo (near Bandar Penawar) -->
+<circle cx="330" cy="300" r="12" fill="#d4a020" stroke="white" stroke-width="2" opacity="0.9"/>
+<text x="330" y="305" text-anchor="middle" font-size="10" font-family="Inter,sans-serif">🐾</text>
+<text x="330" y="322" text-anchor="middle" font-size="8" fill="#8a6300" font-weight="600" font-family="Inter,sans-serif">Mini Zoo</text>
+<text x="330" y="333" text-anchor="middle" font-size="7" fill="#8a6300" font-family="Inter,sans-serif">~40 min</text>
+
+<!-- Super Lobster Village (Sungai Rengit, further west and south) -->
+<circle cx="260" cy="420" r="15" fill="#2a7a4f" stroke="white" stroke-width="2.5"/>
+<text x="260" y="425" text-anchor="middle" font-size="12" font-family="Inter,sans-serif">🦞</text>
+<text x="260" y="445" text-anchor="middle" font-size="9" fill="#1a5a3a" font-weight="600" font-family="Inter,sans-serif">Super Lobster</text>
+<text x="260" y="457" text-anchor="middle" font-size="8" fill="#1a5a3a" font-family="Inter,sans-serif">(Sungai Rengit) ~40 min</text>
+
+<!-- Fruit Farm (Bandar Penawar) -->
+<circle cx="330" cy="220" r="13" fill="#3aaa6e" stroke="white" stroke-width="2" opacity="0.9"/>
+<text x="330" y="225" text-anchor="middle" font-size="11" font-family="Inter,sans-serif">🍉</text>
+<text x="330" y="243" text-anchor="middle" font-size="9" fill="#1a5a3a" font-family="Inter,sans-serif">Fruit Farm</text>
+<text x="330" y="254" text-anchor="middle" font-size="7" fill="#1a5a3a" font-family="Inter,sans-serif">~15 min</text>
+
+<!-- Bujang Firefly floating restaurant (~8 min from Fruit Farm) — KIV -->
+<circle cx="270" cy="190" r="14" fill="#6a4c9c" stroke="white" stroke-width="2.5" opacity="0.7"/>
+<text x="270" y="195" text-anchor="middle" font-size="12" font-family="Inter,sans-serif">✨</text>
+<text x="270" y="214" text-anchor="middle" font-size="9" fill="#4a2c7c" font-weight="600" font-family="Inter,sans-serif">Bujang Firefly</text>
+<text x="270" y="226" text-anchor="middle" font-size="8" fill="#4a2c7c" font-family="Inter,sans-serif">(KIV) ~20 min</text>
+
+<!-- Woodfire (near the same inland cluster) -->
+<circle cx="240" cy="260" r="12" fill="#c0503a" stroke="white" stroke-width="2" opacity="0.9"/>
+<text x="240" y="265" text-anchor="middle" font-size="10" font-family="Inter,sans-serif">🍔</text>
+<text x="240" y="283" text-anchor="middle" font-size="8" fill="#8a2f1a" font-weight="600" font-family="Inter,sans-serif">Woodfire</text>
+<text x="240" y="294" text-anchor="middle" font-size="7" fill="#8a2f1a" font-family="Inter,sans-serif">~10 min</text>
+
+<text x="560" y="448" text-anchor="middle" font-size="16" font-family="Inter,sans-serif">N</text>
+<line x1="560" y1="476" x2="560" y2="458" stroke="#666" stroke-width="2" marker-end="url(#arr)"/>
+<defs>
+<marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+<path d="M0,0 L6,3 L0,6 Z" fill="#666"/>
+</marker>
+</defs>
+
+<text x="20" y="475" font-size="10" fill="#888" font-family="Inter,sans-serif">↙ Second Link / Singapore ~2–2.5h</text>
+</svg>
+
+<div class="map-legend">
+<div class="legend-item"><div class="legend-dot" style="background:#e84444"></div> Westin Desaru</div>
+<div class="legend-item"><div class="legend-dot" style="background:#c0503a"></div> Hard Rock Hotel</div>
+<div class="legend-item"><div class="legend-dot" style="background:#3aacce"></div> Tidepools (Beach)</div>
+<div class="legend-item"><div class="legend-dot" style="background:#e8a020"></div> Waterpark</div>
+<div class="legend-item"><div class="legend-dot" style="background:#d4a020"></div> Mini Zoo</div>
+<div class="legend-item"><div class="legend-dot" style="background:#2a7a4f"></div> Super Lobster Village</div>
+<div class="legend-item"><div class="legend-dot" style="background:#3aaa6e"></div> Fruit Farm</div>
+<div class="legend-item"><div class="legend-dot" style="background:#c0503a;opacity:0.9"></div> Woodfire</div>
+<div class="legend-item"><div class="legend-dot" style="background:#6a4c9c;opacity:0.7"></div> Bujang Firefly (KIV)</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header" style="background:#f8f9fa;border-bottom:1px solid #eee;">🚐 Getting Around</div>
+<div class="card-body">
+<div class="activity">
+<div class="activity-icon">🚐</div>
+<div>
+<div class="activity-name">Soon Brothers Transport</div>
+<div class="activity-note">Handles the Singapore ↔ Desaru legs on 10 & 13 Sep. Driver contacts us directly on pickup.</div>
+</div>
+</div>
+<div class="activity">
+<div class="activity-icon">🚖</div>
+<div>
+<div class="activity-note">Grab coverage is thinner out here than in the city — check with the hotel concierge for local trips to the farms or firefly park if we're not all going together.</div>
+</div>
+</div>
+</div>
+</div>
+</div><!-- /map -->
+
+<div id="sec-notes" class="section">
+<div class="notes-card">
+<h3>📝 Trip Notes</h3>
+<p style="font-size:13px;color:#666;margin-bottom:14px;">Jot down reminders, food spots, anything useful</p>
+<textarea id="notes-area" placeholder="e.g. lunch stop on the way down / firefly booking confirmation / packing checklist..."></textarea>
+<button onclick="saveNotes()">💾 Save Notes</button>
+<div class="notes-hint">
+Notes are saved in <strong>this browser's localStorage</strong> — they'll be here every time you open this page in the same browser.
+</div>
+</div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /app -->
+
+<div class="modal-overlay" id="day-modal" onclick="if(event.target===this)closeDayModal()">
+<div class="modal-box">
+<button class="modal-close" onclick="closeDayModal()">✕</button>
+<div id="day-modal-body"></div>
+</div>
+</div>
+
+<script>
+const PW = 'desaru';
+
+function unlock() {
+const val = document.getElementById('pw-input').value.trim().toLowerCase();
+if (val === PW) {
+document.getElementById('lock-screen').style.display = 'none';
+document.getElementById('app').style.display = 'block';
+} else {
+document.getElementById('pw-error').textContent = 'Wrong password — try again! 🙈';
+document.getElementById('pw-input').value = '';
+document.getElementById('pw-input').focus();
+}
+}
+
+function showTab(id, btn) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+document.getElementById('sec-' + id).classList.add('active');
+btn.classList.add('active');
+}
+
+function toggleDay(card) {
+card.classList.toggle('open');
+}
+
+function openDayModal(n) {
+const original = document.getElementById('day-detail-' + n);
+const clone = original.cloneNode(true);
+clone.classList.add('open');
+clone.removeAttribute('onclick');
+clone.removeAttribute('id');
+const body = document.getElementById('day-modal-body');
+body.innerHTML = '';
+body.appendChild(clone);
+document.getElementById('day-modal').classList.add('open');
+}
+
+function closeDayModal() {
+document.getElementById('day-modal').classList.remove('open');
+}
+
+const NOTES_KEY = 'desaru_trip_notes';
+window.addEventListener('load', () => {
+const saved = localStorage.getItem(NOTES_KEY);
+if (saved) document.getElementById('notes-area').value = saved;
+});
+function saveNotes() {
+localStorage.setItem(NOTES_KEY, document.getElementById('notes-area').value);
+const btn = document.querySelector('.notes-card button');
+btn.textContent = '✅ Saved!';
+setTimeout(() => btn.textContent = '💾 Save Notes', 1500);
+}
+document.getElementById('notes-area').addEventListener('input', () => {
+localStorage.setItem(NOTES_KEY, document.getElementById('notes-area').value);
+});
+</script>
+
+</body>
+</html>
